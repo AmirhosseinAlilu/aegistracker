@@ -1,0 +1,5 @@
+{
+  "name": "AegisTracker — Enterprise Bug Tracking, SLA & RBAC Platform",
+  "description": "Security-first enterprise bug tracker, SLA management engine, dynamic Role-Based Access Control (RBAC) matrix, 2FA authentication, and immutable security audit trail.",
+  "requestFramePermissions": []
+}

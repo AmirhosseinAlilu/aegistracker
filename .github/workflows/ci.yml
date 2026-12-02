@@ -1,0 +1,84 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ "main", "master", "develop" ]
+  pull_request:
+    branches: [ "main", "master", "develop" ]
+
+jobs:
+  backend-tests:
+    name: Laravel 12 API & Security Tests (PHP 8.4)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: bugtracker-backend
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, ctype, iconv, intl, sqlite3, pdo_sqlite, bcmath
+          coverage: none
+
+      - name: Validate Composer Manifest
+        run: composer validate --strict
+
+      - name: Cache Composer Packages
+        uses: actions/cache@v4
+        with:
+          path: bugtracker-backend/vendor
+          key: ${{ runner.os }}-php-${{ hashFiles('bugtracker-backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-
+
+      - name: Install Composer Dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Audit PHP Dependencies
+        run: composer audit --no-interaction
+
+      - name: Prepare Environment & SQLite Database
+        run: |
+          php -r "file_exists('.env') || copy('.env.example', '.env');"
+          php artisan key:generate
+          mkdir -p database
+          touch database/database.sqlite
+          php artisan migrate --force
+
+      - name: Run Feature & Unit Test Suite
+        run: php artisan test --colors=always
+
+  frontend-checks:
+    name: React 19 Typecheck, Unit Tests & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Frontend Dependencies
+        run: npm ci
+
+      - name: Audit npm Dependencies
+        run: npm audit --audit-level=high
+
+      - name: Run TypeScript Typecheck
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm test
+
+      - name: Build Production Bundle
+        run: npm run build
