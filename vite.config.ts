@@ -29,5 +29,17 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
+    preview: {
+      proxy: {
+        '/api': {
+          target: backendOrigin,
+          changeOrigin: true,
+        },
+        '/sanctum': {
+          target: backendOrigin,
+          changeOrigin: true,
+        },
+      },
+    },
   };
 });

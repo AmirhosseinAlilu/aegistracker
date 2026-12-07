@@ -9,6 +9,20 @@
 
 A security-first, full-stack enterprise issue tracking and SLA operations platform built with **Laravel 12 (PHP 8.4+)** and **React 19 + TypeScript + Tailwind CSS v4 (Vite)**. Designed to demonstrate production-grade application security, clean domain architecture, and real-time operational visibility.
 
+## Business Value
+
+- **Protect Customer Accounts & Admin Portals:** Stateful `HttpOnly` Sanctum sessions, RFC 6238 TOTP 2FA, recovery codes, and strict CSP mitigate XSS token theft and unauthorized escalation.
+- **Meet Support SLAs Predictably:** Automated priority-to-deadline SLA tracking, MTTR executive analytics, and CWE-1236 formula-safe CSV reporting.
+- **Audit Every Sensitive Change:** Immutable activity logging with IP masking gives compliance teams full visibility without leaking PII.
+
+---
+
+## Screenshots
+
+| Executive Overview & Live SLA Monitor | Issue Tracker & SLA Filters | Role-Based Access Control (RBAC) Matrix |
+| :---: | :---: | :---: |
+| ![Executive Dashboard](docs/screenshots/executive-dashboard.png) | ![Issue Tracker & SLA](docs/screenshots/issue-tracker.png) | ![RBAC Access Matrix](docs/screenshots/rbac-matrix.png) |
+
 ```mermaid
 flowchart LR
     Browser["React 19 + TS SPA (Vite)"] -->|"HttpOnly Encrypted Cookie + X-XSRF-TOKEN"| Proxy["Vite Proxy / Nginx Reverse Proxy"]
@@ -113,4 +127,11 @@ npm audit
 - Copy [`bugtracker-backend/.env.production.example`](bugtracker-backend/.env.production.example) and set `APP_ENV=production`, `APP_DEBUG=false`, `ALLOW_DEMO_SWITCH=false`, `SESSION_SECURE_COOKIE=true`, and your production `CORS_ALLOWED_ORIGINS` / `SANCTUM_STATEFUL_DOMAINS`.
 - Serve the built frontend (`dist/`) behind Nginx/TLS using [`bugtracker-backend/deploy/nginx-bugtracker.conf.example`](bugtracker-backend/deploy/nginx-bugtracker.conf.example) pointing PHP web root strictly to `bugtracker-backend/public/`.
 - Schedule daily verified offsite backups (`php artisan app:backup-database --verify --offsite`).
-- API testing collection available at [`bugtracker-backend/postman_collection.json`](bugtracker-backend/postman_collection.json). Licensed under [MIT](LICENSE).
+- API testing collection available at [`bugtracker-backend/postman_collection.json`](bugtracker-backend/postman_collection.json).
+
+---
+
+## Author & License
+
+**Amirhossein Alilu** — Full-Stack Software Engineer ([GitHub](https://github.com/AmirhosseinAlilu))  
+Licensed under the [MIT License](LICENSE).
